@@ -22,6 +22,7 @@ plugins {
   pklPublishLibrary
   pklNativeLifecycle
   idea
+  jacoco
 }
 
 val generatorSourceSet = sourceSets.register("generator")
@@ -54,6 +55,9 @@ dependencies {
   implementation(libs.snakeYaml)
 
   testImplementation(projects.pklCommonsTest)
+  testImplementation("org.mockito:mockito-core:5.12.0")
+  testImplementation("org.mockito:mockito-inline:5.2.0")
+  testImplementation("org.mockito:mockito-junit-jupiter:5.12.0")
 
   add("generatorImplementation", libs.javaPoet)
   add("generatorImplementation", libs.truffleApi)
@@ -110,6 +114,8 @@ tasks.compileJava { options.generatedSourceOutputDirectory.set(file("generated/t
 
 tasks.compileKotlin { enabled = false }
 
+jacoco { toolVersion = "0.8.10" }
+
 tasks.test {
   configureTest()
   useJUnitPlatform {
@@ -119,6 +125,16 @@ tasks.test {
     excludeEngines("LinuxAarch64LanguageSnippetTestsEngine")
     excludeEngines("AlpineLanguageSnippetTestsEngine")
     excludeEngines("WindowsLanguageSnippetTestsEngine")
+  }
+  finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.named<JacocoReport>("jacocoTestReport") {
+  dependsOn(tasks.test)
+
+  reports {
+    xml.required.set(true)
+    html.required.set(true)
   }
 }
 
