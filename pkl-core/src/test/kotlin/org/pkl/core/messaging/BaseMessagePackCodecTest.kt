@@ -25,7 +25,7 @@ import org.msgpack.core.MessagePack
 import org.pkl.core.messaging.Messages.*
 import org.pkl.core.module.PathElement
 
-class BaseMessagePackCodecTest {
+class freBaseMessagePackCodecTest {
   private val encoder: MessageEncoder
   private val decoder: MessageDecoder
 
